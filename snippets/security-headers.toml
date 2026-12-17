@@ -1,0 +1,17 @@
+# Security headers I add to every static site on Netlify (netlify.toml).
+# Each one closes a common hole without changing how the site looks.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Always HTTPS, also on subdomains
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # Browsers must not guess file types
+    X-Content-Type-Options = "nosniff"
+    # Nobody can put the site inside an iframe (clickjacking)
+    X-Frame-Options = "DENY"
+    # Send only the domain when a visitor follows a link out
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Turn off hardware the site does not use
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), usb=()"
+    # Minimum content policy; each site adds its own script and connect rules
+    Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
